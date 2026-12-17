@@ -83,3 +83,8 @@ Kalibrasi dilakukan menggunakan pola *checkerboard* `7 x 9` (*internal corners*,
 ### B. Perbandingan Stereo Vision vs Monocular
 * **Stereo Vision:** Mampu mengukur jarak aktual `Z` secara dinamis di 30 cm, 60 cm, dan 100 cm sehingga kompensasi offset kamera-ke-laser tetap akurat di berbagai jarak.
 * **Monocular (`Monucular.jpeg`):** Tanpa informasi kedalaman `Z` (diasumsikan tetap pada `0.60 m`, `Pan: 86.2°`, `Tilt: 87.5°`), bidikan hanya akurat di sekitar jarak asumsi (60 cm) dan akan meleset saat target digeser ke jarak dekat (30 cm) atau jauh (100 cm).
+
+
+
+## URL VIDEO DEMONSTRASI
+https://drive.google.com/file/d/1A0lIFfNLNC6TnzmW20MnZ-aW7InPm22-/view?usp=sharing

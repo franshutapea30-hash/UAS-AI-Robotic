@@ -60,3 +60,26 @@ Kalibrasi dilakukan menggunakan pola *checkerboard* `7 x 9` (*internal corners*,
    ```bash
    sudo apt update
    sudo apt install -y python3-opencv python3-numpy python3-serial gstreamer1.0-tools
+
+## 6. Hasil Pengujian Sistem
+
+### A. Tabel Pengujian Estimasi Jarak & Sudut Pan-Tilt (Stereo Vision)
+
+| No | Target | Jarak Aktual (cm) | Estimasi Stereo (cm) | Koordinat 3D (X, Y, Z) m | Error Absolut (cm) | Error (%) | Sudut Pan (°) | Sudut Tilt (°) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | Merah | 30 | 38 | (0.05, 0.04, 0.38) | 8 | 26.7% | 82.2° | 77.0° |
+| 2 | Merah | 60 | 60 | (0.15, 0.03, 0.60) | 0 | 0.0% | 77.7° | 87.4° |
+| 3 | Merah | 100 | 108 | (0.21, 0.16, 1.08) | 8 | 8.0% | 79.9° | 82.4° |
+| 4 | Kuning | 30 | 40 | (0.08, 0.07, 0.40) | 10 | 33.3% | 79.7° | 81.5° |
+| 5 | Kuning | 60 | 64 | (0.12, 0.01, 0.64) | 4 | 6.7% | 80.1° | 89.5° |
+| 6 | Kuning | 100 | 116 | (0.10, 0.18, 1.16) | 16 | 16.0% | 85.2° | 81.7° |
+| 7 | Hijau | 30 | 41 | (0.13, 0.01, 0.41) | 11 | 36.7% | 74.7° | 88.3° |
+| 8 | Hijau | 60 | 57 | (0.14, 0.00, 0.57) | 3 | 5.0% | 78.1° | 89.7° |
+| 9 | Hijau | 100 | 108 | (0.17, 0.04, 1.08) | 8 | 8.0% | 81.8° | 87.9° |
+
+* **Rata-rata Error Keseluruhan:** `7.56 cm`
+* **Rata-rata Error pada Jarak Optimal (60 cm):** `2.33 cm` (Akurasi sangat tinggi; pada jarak 30 cm error sedikit meningkat karena batas minimum *disparity* kamera stereo, dan pada 100 cm karena resolusi piksel).
+
+### B. Perbandingan Stereo Vision vs Monocular
+* **Stereo Vision:** Mampu mengukur jarak aktual `Z` secara dinamis di 30 cm, 60 cm, dan 100 cm sehingga kompensasi offset kamera-ke-laser tetap akurat di berbagai jarak.
+* **Monocular (`Monucular.jpeg`):** Tanpa informasi kedalaman `Z` (diasumsikan tetap pada `0.60 m`, `Pan: 86.2°`, `Tilt: 87.5°`), bidikan hanya akurat di sekitar jarak asumsi (60 cm) dan akan meleset saat target digeser ke jarak dekat (30 cm) atau jauh (100 cm).

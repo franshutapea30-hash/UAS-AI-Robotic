@@ -140,6 +140,12 @@ flowchart LR
   * **Servo 2 (Tilt):** Terpasang horizontal di atas *horn* Servo 1 (rotasi vertikal atas–bawah, titik tengah `90°`).
   * **Laser Pointer:** Terpasang di atas *horn* Servo 2, sejajar arah hadap kamera dengan offset fisik `OFFSET_X = 0.00 m`, `OFFSET_Y = 0.00 m`, `OFFSET_Z = -0.07 m` (7 cm di belakang lensa kamera).
 
+### 8. Dokumentasi Foto Pengujian Target (Merah, Kuning, Hijau)
+
+| Target `MERAH` | Target `KUNING` | Target `HIJAU` |
+| :---: | :---: | :---: |
+| ![Target Merah](Foto%20Pengujian/Merah/60%20cm.jpeg) | ![Target Kuning](Foto%20Pengujian/Kuning%20/60%20cm.jpeg) | ![Target Hijau](Foto%20Pengujian/Hijau/60%20cm.jpeg) |
+
 
  ## 9. Pembagian Tugas Anggota Kelompok
 
@@ -152,4 +158,4 @@ flowchart LR
 
 
 ## URL VIDEO DEMONSTRASI
-https://drive.google.com/file/d/1A0lIFfNLNC6TnzmW20MnZ-aW7InPm22-/view?usp=sharing
+https://drive.google.com/file/d/1ePQfK-VPTN87DLpFDeaLJde74YvKmSW1/view?usp=sharing

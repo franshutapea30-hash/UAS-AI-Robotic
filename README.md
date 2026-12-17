@@ -171,4 +171,4 @@ flowchart LR
 
 
 ## URL VIDEO DEMONSTRASI
-https://drive.google.com/file/d/1ePQfK-VPTN87DLpFDeaLJde74YvKmSW1/view?usp=sharing
+https://drive.google.com/file/d/1xklHtFEjc7Cib7rwhXEMhzMGKjj102t7/view?usp=sharing

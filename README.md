@@ -53,7 +53,20 @@ Kalibrasi dilakukan menggunakan pola *checkerboard* `7 x 9` (*internal corners*,
 
 ---
 
-## 5. Cara Instalasi & Menjalankan Program
+## 5. Struktur Repositori
+UAS-AI-Robotic/
+├── README.md                  # Dokumentasi lengkap proyek, arsitektur, wiring, & pengujian
+├── requirements.txt           # Daftar dependensi Python (numpy, pyserial)
+├── main_uas.py                # Program utama (stereo vision, deteksi 3 target, 3D, & pan-tilt)
+├── calibrate_stereo.py        # Script kalibrasi stereo camera (menghasilkan stereo_calibration.npz)
+├── pan_tilt_controller.ino    # Firmware Arduino UNO untuk kontrol 2x servo SG90 & laser
+└── Foto Pengujian/            # Dokumentasi foto hasil pengujian
+    ├── Merah/                 # Uji target merah (30, 60, 100 cm)
+    ├── Kuning/                # Uji target kuning (30, 60, 100 cm)
+    ├── Hijau/                 # Uji target hijau (30, 60, 100 cm)
+    └── Monucular.jpeg         # Uji perbandingan monocular
+
+## 6. Cara Instalasi & Menjalankan Program
 
 1. **Upload Kode Arduino:** Buka `pan_tilt_controller.ino` di Arduino IDE, pilih Board **Arduino Uno**, lalu **Upload**.
 2. **Siapkan Environment di Jetson Nano:**
@@ -61,7 +74,7 @@ Kalibrasi dilakukan menggunakan pola *checkerboard* `7 x 9` (*internal corners*,
    sudo apt update
    sudo apt install -y python3-opencv python3-numpy python3-serial gstreamer1.0-tools
 
-## 6. Hasil Pengujian Sistem
+## 7. Hasil Pengujian Sistem
 
 ### A. Tabel Pengujian Estimasi Jarak & Sudut Pan-Tilt (Stereo Vision)
 
@@ -84,7 +97,7 @@ Kalibrasi dilakukan menggunakan pola *checkerboard* `7 x 9` (*internal corners*,
 * **Stereo Vision:** Mampu mengukur jarak aktual `Z` secara dinamis di 30 cm, 60 cm, dan 100 cm sehingga kompensasi offset kamera-ke-laser tetap akurat di berbagai jarak.
 * **Monocular (`Monucular.jpeg`):** Tanpa informasi kedalaman `Z` (diasumsikan tetap pada `0.60 m`, `Pan: 86.2°`, `Tilt: 87.5°`), bidikan hanya akurat di sekitar jarak asumsi (60 cm) dan akan meleset saat target digeser ke jarak dekat (30 cm) atau jauh (100 cm).
 
-## 7. Arsitektur Sistem, Diagram Rangkaian & Konfigurasi Mekanik
+## 8. Arsitektur Sistem, Diagram Rangkaian & Konfigurasi Mekanik
 
 ### A. Diagram Arsitektur Sistem
 ```mermaid
@@ -140,14 +153,14 @@ flowchart LR
   * **Servo 2 (Tilt):** Terpasang horizontal di atas *horn* Servo 1 (rotasi vertikal atas–bawah, titik tengah `90°`).
   * **Laser Pointer:** Terpasang di atas *horn* Servo 2, sejajar arah hadap kamera dengan offset fisik `OFFSET_X = 0.00 m`, `OFFSET_Y = 0.00 m`, `OFFSET_Z = -0.07 m` (7 cm di belakang lensa kamera).
 
-### 8. Dokumentasi Foto Pengujian Target (Merah, Kuning, Hijau)
+### 9. Dokumentasi Foto Pengujian Target (Merah, Kuning, Hijau)
 
 | Target `MERAH` | Target `KUNING` | Target `HIJAU` |
 | :---: | :---: | :---: |
 | ![Target Merah](Foto%20Pengujian/Merah/60%20cm.jpeg) | ![Target Kuning](Foto%20Pengujian/Kuning/60%20cm.jpeg) | ![Target Hijau](Foto%20Pengujian/Hijau/60%20cm.jpeg) |
 
 
- ## 9. Pembagian Tugas Anggota Kelompok
+ ## 10. Pembagian Tugas Anggota Kelompok
 
 | Nama / NIM | Tugas / Peran dalam Kelompok | Persentase Peran (%) |
 | :--- | :--- | :---: |

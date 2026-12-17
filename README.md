@@ -141,5 +141,15 @@ flowchart LR
   * **Laser Pointer:** Terpasang di atas *horn* Servo 2, sejajar arah hadap kamera dengan offset fisik `OFFSET_X = 0.00 m`, `OFFSET_Y = 0.00 m`, `OFFSET_Z = -0.07 m` (7 cm di belakang lensa kamera).
 
 
+ ## 9. Pembagian Tugas Anggota Kelompok
+
+| Nama / NIM | Tugas / Peran dalam Kelompok | Persentase Peran (%) |
+| :--- | :--- | :---: |
+| **Anggota 1** *Adam Herlambang / 2023071007* | Perakitan mekanik pan-tilt 2-axis, wiring hardware (Arduino UNO, 2x servo SG90, laser), dan firmware Arduino (`pan_tilt_controller.ino`) | 25% |
+| **Anggota 2** *Ghozi Al Farisi / 2023071009* | Setup Jetson Nano, konfigurasi kamera stereo (GStreamer), dan kalibrasi stereo (`calibrate_stereo.py`) | 25% |
+| **Anggota 3** *Frans Alero Hutapea / 2023071026* |  Pengembangan program utama visi komputer, deteksi 3 target, estimasi kedalaman 3D, dan perhitungan sudut pan-tilt (`main_uas.py`) | 25% |
+| **Anggota 4** *Dava Pangestu Putera / 2023071029* | Pengujian sistem (variasi jarak, posisi, monocular vs stereo), perekaman video demo, serta penyusunan dokumentasi `README.md` & GitHub | 25% |
+
+
 ## URL VIDEO DEMONSTRASI
 https://drive.google.com/file/d/1A0lIFfNLNC6TnzmW20MnZ-aW7InPm22-/view?usp=sharing

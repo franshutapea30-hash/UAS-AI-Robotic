@@ -144,7 +144,7 @@ flowchart LR
 
 | Target `MERAH` | Target `KUNING` | Target `HIJAU` |
 | :---: | :---: | :---: |
-| ![Target Merah](Foto%20Pengujian/Merah/60%20cm.jpeg) | ![Target Kuning](Foto%20Pengujian/Kuning%20/60%20cm.jpeg) | ![Target Hijau](Foto%20Pengujian/Hijau/60%20cm.jpeg) |
+| ![Target Merah](Foto%20Pengujian/Merah/60%20cm.jpeg) | ![Target Kuning](Foto%20Pengujian/Kuning/60%20cm.jpeg) | ![Target Hijau](Foto%20Pengujian/Hijau/60%20cm.jpeg) |
 
 
  ## 9. Pembagian Tugas Anggota Kelompok

@@ -84,6 +84,61 @@ Kalibrasi dilakukan menggunakan pola *checkerboard* `7 x 9` (*internal corners*,
 * **Stereo Vision:** Mampu mengukur jarak aktual `Z` secara dinamis di 30 cm, 60 cm, dan 100 cm sehingga kompensasi offset kamera-ke-laser tetap akurat di berbagai jarak.
 * **Monocular (`Monucular.jpeg`):** Tanpa informasi kedalaman `Z` (diasumsikan tetap pada `0.60 m`, `Pan: 86.2°`, `Tilt: 87.5°`), bidikan hanya akurat di sekitar jarak asumsi (60 cm) dan akan meleset saat target digeser ke jarak dekat (30 cm) atau jauh (100 cm).
 
+## 7. Arsitektur Sistem, Diagram Rangkaian & Konfigurasi Mekanik
+
+### A. Diagram Arsitektur Sistem
+```mermaid
+flowchart TD
+    A["📷 Dual IMX219 Stereo Camera"] -->|"GStreamer (flip=2, 480x270)"| B["Rectification (stereo_calibration.npz)"]
+    B --> C["HSV Color & Contour Target Detection (Merah, Kuning, Hijau)"]
+    B --> D["StereoSGBM Disparity & 3D Reprojection (X, Y, Z)"]
+    C & D --> E{"Target Valid & Depth Valid?"}
+    E -->|"YA"| F["Transformasi Koordinat (Offset Kamera-Pointer) & Hitung Sudut Pan-Tilt"]
+    E -->|"TIDAK"| G["SAFE STATE (Pan=90°, Tilt=90°, Laser OFF)"]
+    F --> H["Kirim Serial ke Arduino UNO (pan,tilt,1)"]
+    G --> H
+    H --> I["⚙️ 2x Servo SG90 + 🔴 Laser Pointer"]
+```
+
+### B. Diagram Rangkaian Hardware (Wiring)
+```mermaid
+flowchart LR
+    subgraph Jetson["NVIDIA Jetson Nano"]
+        CSI0["Port CSI-0 & CSI-1"]
+        USB["Port USB"]
+    end
+
+    subgraph Camera["Dual IMX219"]
+        CAM["Lensa Kiri & Kanan (Baseline 6.1 cm)"]
+    end
+
+    subgraph Arduino["Arduino UNO"]
+        P9["Pin 9 (PWM Pan)"]
+        P10["Pin 10 (PWM Tilt)"]
+        P7["Pin 7 (Laser)"]
+        P5V["5V & GND"]
+    end
+
+    subgraph Actuator["Pan-Tilt & Pointer"]
+        S1["Servo 1 (Pan)"]
+        S2["Servo 2 (Tilt)"]
+        LASER["Laser 5V + Resistor 220Ω"]
+    end
+
+    CSI0 <--> CAM
+    USB <-->|"Serial 115200 baud"| Arduino
+    P9 --> S1
+    P10 --> S2
+    P7 --> LASER
+    P5V -->|"via Breadboard"| S1 & S2 & LASER
+```
+
+### C. Konfigurasi Mekanik Kamera & Pan-Tilt
+* **Kamera Stereo:** Dipasang menghadap lurus ke depan di atas casing Jetson Nano (`Baseline = 0.0612 m`).
+* **Mekanisme Pan-Tilt (2-Axis):**
+  * **Servo 1 (Pan):** Terpasang vertikal di atas casing (rotasi horizontal kiri–kanan, titik tengah `90°`).
+  * **Servo 2 (Tilt):** Terpasang horizontal di atas *horn* Servo 1 (rotasi vertikal atas–bawah, titik tengah `90°`).
+  * **Laser Pointer:** Terpasang di atas *horn* Servo 2, sejajar arah hadap kamera dengan offset fisik `OFFSET_X = 0.00 m`, `OFFSET_Y = 0.00 m`, `OFFSET_Z = -0.07 m` (7 cm di belakang lensa kamera).
 
 
 ## URL VIDEO DEMONSTRASI
